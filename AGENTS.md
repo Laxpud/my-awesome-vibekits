@@ -1,27 +1,22 @@
 # AGENTS.md
 
-本文件是 AI 在本仓库工作的阅读路由和必要边界。
-
-开始或继续项目任务前读取 [TODO.md](TODO.md) 的当前入口与相关任务；交付前按其规则同步实际状态。未来安排见[路线图](docs/roadmap.md)，不因文档整理自动启动后续工作。
+开始或继续项目任务前读取 [TODO.md](TODO.md) 当前里程碑；涉及未来安排时再读[路线图](docs/roadmap.md)。
 
 ## 按改动类型阅读
 
 | 改动 | 先读 |
 | --- | --- |
-| 公开定位、插件选择或安装说明 | [README.md](README.md) 与[中文译文](docs/README.cn.md) |
+| 公开定位、插件选择或安装说明 | [README.md](README.md) 与[中文 README](README.zh-CN.md) |
 | 文档结构、入口或所有权 | [文档索引](docs/index.md) |
-| catalog、展示快照、生成器或平台适配 | [架构总览](docs/tech/architecture.md)的相关契约 |
-| 收录更新、检查流程、客户端迁移或回退 | [维护指南](docs/maintenance.md)的相关操作 |
-| 当前任务、未来范围或里程碑归档 | [TODO.md](TODO.md)；涉及未来安排时再读[路线图](docs/roadmap.md) |
+| catalog、展示快照、生成器或平台适配 | [架构总览](docs/tech/architecture.md) |
+| 收录更新、检查流程、客户端迁移或回退 | [维护指南](docs/maintenance.md) |
 
 ## 项目边界
 
-- 本仓库只维护外部插件市场。技能、manifest、版本、源码、例库、插件专属设计与审查在独立仓库维护；修改这些内容前转到对应仓库并读取其 `AGENTS.md`。入口见 README，不恢复旧本地插件、兼容包或发现入口。
-- 独立 Skill 分发（如 `npx skills`）依据独立仓库公开的安装说明提供入口；不代为承诺未声明的兼容性，也不将该支持作为插件市场收录条件。
-- 除非用户明确要求，不将客户端或分发工具自身功能设为本市场专项验收门槛，不额外要求逐插件实测、作者验证报告或旧插件分发兼容性重测；市场既有检查仍按维护指南执行。
-- [`plugin-catalog.json`](plugin-catalog.json) 是本市场的来源与收录快照入口；插件发布以独立仓库为准。三端目录由 `scripts/sync_plugin_metadata.py` 生成，不手改生成物，不在这里修改外部插件版本。
-- 独立仓库发布后按维护指南先预览、再回填快照；未发布的已授权联调按维护指南使用本地覆盖验证，不声称远端安装成功；保留本市场来源与策略。展示字段、展示开关、网站归属和包内路径边界以架构总览为准，平台专属字段只进入对应适配层。
-- 修改公开内容导致与 README 已有内容产生冲突时，仅同步修正 README.md 和 docs/README.cn.md 中受影响的已有内容，使其与公共事实对齐；无冲突不顺带修改。未经用户明确授权，不新增内容；删除任何 README 现有内容前须征得用户同意。
+- 本仓库只维护外部插件市场，不恢复旧本地插件；技能、manifest、版本与源码在各自独立仓库维护，改动前先切到对应仓库并读取其 `AGENTS.md`。
+- [`plugin-catalog.json`](plugin-catalog.json) 是来源与收录快照的唯一维护入口；三端目录（`.agents/plugins/marketplace.json`、`.claude-plugin/marketplace.json`、`dsh/index.json`）由 `scripts/sync_plugin_metadata.py` 生成，不手改生成物，不在此修改外部插件版本；平台专属字段只进入对应适配层。
+- 独立仓库发布后按[维护指南](docs/maintenance.md)先预览再回填快照；未发布联调仅用 `--local-plugin` 本地覆盖验证。
+- 修改公开内容导致与 README 已有内容产生冲突时，仅同步修正 `README.md` 和 `README.zh-CN.md` 中受影响的已有内容，使其与公共事实对齐；无冲突不顺带修改。未经用户明确授权，不新增内容；删除任何 README 现有内容前须征得用户同意。
 - 本次改动产生值得补充或调整的 README 内容时，主动沿用现有章节、格式和语气提出具体修改草案，说明位置与理由，并询问是否同步更新双语 README；确认前不写入，不仅等待用户提出要求。
-- 交付执行维护指南中的本地检查；涉及外部收录内容时显式执行 `python3 scripts/check_codex_install.py --all --check-external`。静态检查与外部包检查不代表客户端展示、安装或生命周期已验证。
-- 真实客户端配置修改、日常安装更新按当前任务授权执行。只在用户明确要求时提交和推送，暂存本轮相关文件。
+- 交付执行[维护指南](docs/maintenance.md#3-执行本地交付检查)中的本地检查；涉及外部收录内容时显式执行 `python3 scripts/check_codex_install.py --all --check-external`。
+- 修改真实客户端配置、更新日常安装与推送须获用户明确授权。

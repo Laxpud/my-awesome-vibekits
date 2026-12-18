@@ -142,8 +142,6 @@ python3 scripts/check_codex_install.py --plugin agent-docs-maintainer --plugin a
 - **需要回退市场收录：** 恢复对应 catalog 修改，重新生成两份 marketplace，执行同样的交付检查。
 - **需要回退插件内容或已安装版本：** 插件内容在独立仓库处理；恢复旧内容后发布更高版本按正常收录更新维护。已安装版本的恢复由客户端处理，本市场不实现本地降级；恢复市场快照不会自动恢复客户端已安装内容。
 
-[返回文档索引](index.md) · [架构总览](tech/architecture.md)
-
 ## 三端收录与发布前本地检查
 
 StarBridge 的未提交实现可通过本地覆盖验收；其他插件仍按 catalog 的远端来源检查：
@@ -167,3 +165,5 @@ python3 scripts/check_codex_install.py --all --check-external \
 该命令对三个 Agent 插件使用本地覆盖，对 StarBridge 仍检查远端；不把本地结果描述成已发布或安装成功。本地覆盖只检查当前目录的包声明，不 checkout 或核对该插件的历史固定提交；正式发布前仍须运行不带覆盖的外部检查。
 
 获得发布授权后，先发布独立插件，再按上面的预览流程生成 DSH 新版本记录，提供绑定该 commit 的可靠发布时间及证据，确认没有待补项后写入三端目录并检查。当前索引地址为 https://raw.githubusercontent.com/Laxpud/my-awesome-vibekits/main/dsh/index.json，可在 DSH 的实验性 Custom plugin indexes 中添加该地址。StarBridge 的既有发布已验证 Git 来源安装，使用 GitHub Raw 提供索引，不启用 Pages 或发布 npm／PyPI 包；后续提交、推送或发布仍需用户明确授权。
+
+[返回文档索引](index.md) · [架构总览](tech/architecture.md)

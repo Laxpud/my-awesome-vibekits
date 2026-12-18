@@ -82,7 +82,7 @@
 - [x] 将插件迁移至外部独立仓库，本仓库保留 marketplace 聚合分发入口。
   - `project-docs` 和 `task-continuation` 分别迁移至独立仓库；将 `code-comment-standard` 和 `pyproject-standard` 合并为一个插件，再迁移至另一个独立仓库。
   - 将 Codex 与 Claude Code 两端 `marketplace.json` 中各插件的来源地址改为对应外部仓库地址，使插件在各自仓库独立维护与分发。
-  - 当前状态：2026-10-12 用户确认迁移完成；[Agent Docs Maintainer](https://github.com/Laxpud/agent-docs-maintainer)、[Agent Task Resume](https://github.com/Laxpud/agent-task-resume)、[Agent Dev Standards](https://github.com/Laxpud/agent-dev-standards) 的独立源码与两端外部市场来源均已建立。旧源码、生成器与生命周期工具已清除，插件专属资料迁入对应仓库；客户端验证单列在[路线图](../roadmap.md#外部市场与客户端生命周期)，未视为已完成。
+  - 当前状态：2026-10-12 用户确认迁移完成；[Agent Docs Maintainer](https://github.com/Laxpud/agent-docs-maintainer)、[Agent Task Resume](https://github.com/Laxpud/agent-task-resume)、[Agent Dev Standards](https://github.com/Laxpud/agent-dev-standards) 的独立源码与两端外部市场来源均已建立。旧源码、生成器与生命周期工具已清除，插件专属资料迁入对应仓库；客户端验证单列在[已取消规划归档](milestone-2026-10-13-00-00-cancelled-plans.md#外部市场与客户端生命周期)，未视为已完成。
 
 - [x] 按外部插件市场的职责重构全部活动文档。
   - 验收条件：双语 README 保留十技能入口和最小提示词；架构与维护流程各有唯一维护位置；未来任务移入路线图，完成与取消记录保留原文；AI 路由、链接和现有交付检查通过。

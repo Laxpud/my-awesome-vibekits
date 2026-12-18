@@ -1,7 +1,7 @@
 <a id="readme-top"></a>
 
 <div align="right">
-  <strong>English</strong> | <a href="docs/README.cn.md">简体中文</a>
+  <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
 </div>
 
 <div align="center">
