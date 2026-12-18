@@ -103,12 +103,7 @@ https://raw.githubusercontent.com/Laxpud/my-awesome-vibekits/main/dsh/index.json
 
 | Skill | 一句话介绍 |
 | --- | --- |
-| [project-docs-bootstrap](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-bootstrap/SKILL.md) | 为项目建立最小文档基线。 |
-| [project-docs-refactor](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-refactor/SKILL.md) | 整理文档结构、内容归属与阅读入口。 |
-| [project-docs-readme](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-readme/SKILL.md) | 编写或改进 README、正式翻译与使用说明。 |
-| [project-docs-planning](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-planning/SKILL.md) | 组织任务、里程碑、路线图与 plan/spec 保存约定。 |
-| [project-docs-architecture](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-architecture/SKILL.md) | 维护架构说明、图示与 ADR。 |
-| [project-docs-guidance](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-guidance/SKILL.md) | 维护 AGENTS.md、CLAUDE.md 与目录级项目规则。 |
+| [project-docs](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs/SKILL.md) | 初始化、整理、审查或维护 README、使用/契约说明、变更记录、规划、架构/ADR 与 AGENTS/CLAUDE 规则。 |
 | [project-docs-progress](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-progress/SKILL.md) | 跟踪当前任务，并按项目约定保存计划或规格文件。 |
 
 ### [Agent Task Resume](https://github.com/Laxpud/agent-task-resume)（`agent-task-resume`）

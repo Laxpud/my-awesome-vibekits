@@ -103,12 +103,7 @@ Workflows for maintaining project documentation, plans, architecture and agent g
 
 | Skill | What it does |
 | --- | --- |
-| [project-docs-bootstrap](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-bootstrap/SKILL.md) | Establish a minimal documentation baseline for a project. |
-| [project-docs-refactor](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-refactor/SKILL.md) | Reorganize documentation structure, ownership and navigation. |
-| [project-docs-readme](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-readme/SKILL.md) | Write or improve READMEs, translations and usage guides. |
-| [project-docs-planning](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-planning/SKILL.md) | Organize tasks, milestones, roadmaps and plan/spec storage. |
-| [project-docs-architecture](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-architecture/SKILL.md) | Maintain architecture documentation, diagrams and ADRs. |
-| [project-docs-guidance](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-guidance/SKILL.md) | Maintain AGENTS.md, CLAUDE.md and scoped project rules. |
+| [project-docs](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs/SKILL.md) | Initialize, reorganize, review, or maintain READMEs, usage/reference guides, changelogs, planning docs, architecture/ADRs, and AGENTS/CLAUDE guidance. |
 | [project-docs-progress](https://github.com/Laxpud/agent-docs-maintainer/blob/main/skills/project-docs-progress/SKILL.md) | Track current tasks and apply project conventions when saving plans or specs. |
 
 ### [Agent Task Resume](https://github.com/Laxpud/agent-task-resume) (`agent-task-resume`)

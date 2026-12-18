@@ -14,6 +14,11 @@
 
 ## 当前工作
 
+### Agent Docs Maintainer v0.1.0 收录同步
+
+- [x] 回填 `agent-docs-maintainer@0.1.0`（commit `07a6f0b6bb74f2443ef3003f95afbc3c457d7cb8`、GitHub Release 发布时间与证据）至 catalog、双端 marketplace 与 DSH 索引（保留历史 `2.0.0` DSH 记录），同步双语 README 技能表与既有单测。
+  - 验证：离线同步、本地安装契约、Markdown 链接、5 项既有单测、diff 检查及 `--all --check-external` 均通过。
+
 ### DSH 发布记录同步
 
 - [x] 外部元数据同步从已收录插件的远端包声明回填 DSH 兼容范围，保留发布记录并同步维护说明，完成既有检查与远端预览；不新增测试，不修改日常安装。既有 5 项测试、四个插件远端包检查与全量预览通过。

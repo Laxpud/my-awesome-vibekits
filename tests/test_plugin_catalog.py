@@ -22,13 +22,8 @@ class CatalogTests(unittest.TestCase):
         catalog = load_catalog(REPOSITORY_ROOT)
         expected_skills = {
             "agent-docs-maintainer": (
-                "project-docs-bootstrap",
-                "project-docs-refactor",
-                "project-docs-readme",
-                "project-docs-planning",
-                "project-docs-architecture",
-                "project-docs-guidance",
                 "project-docs-progress",
+                "project-docs",
             ),
             "agent-task-resume": ("quota-resume",),
             "agent-dev-standards": ("code-comment-standard", "pyproject-standard"),

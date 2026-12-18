@@ -5,9 +5,9 @@
     {
       "name": "@laxpud/agent-docs-maintainer",
       "title": "Agent Docs Maintainer",
-      "description": "Minimal project progress and plan/spec storage, with shared document rules for explicit README, planning, architecture, guidance, and organization workflows.",
-      "author": "Laxpud",
+      "description": "Two self-contained documentation skills; only project progress permits implicit invocation.",
       "homepage": "https://github.com/Laxpud/agent-docs-maintainer",
+      "author": "Laxpud",
       "repository": {
         "url": "https://github.com/Laxpud/agent-docs-maintainer"
       },
@@ -22,6 +22,18 @@
           },
           "engines": {
             "dsh": ">=0.2.1-rc.2 <0.3.0"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797600112,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Laxpud/agent-docs-maintainer",
+            "commit": "07a6f0b6bb74f2443ef3003f95afbc3c457d7cb8"
+          },
+          "engines": {
+            "dsh": "*"
           }
         }
       ]
