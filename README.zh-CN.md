@@ -30,17 +30,17 @@
 
 </div>
 
-Vibekits 是面向 Codex、Claude Code 与 DeepSeek Harness（DSH）的插件市场，收录可复用的工程工作流。各客户端的收录范围见[插件列表](#插件列表)。
+Vibekits 是面向 Codex、Claude Code 与 DeepSeek Harness（DSH）的插件市场，收录可复用的工程工作流，并为已适配插件提供 Antigravity（AGY）独立仓库直装入口。各客户端的收录范围见[插件列表](#插件列表)。
 
 ## 环境准备
 
-安装你选择的 Codex、Claude Code 或 DSH，并完成相应的登录或模型提供方配置。你还需要访问 GitHub 的网络。在希望处理的项目中打开客户端即可，使用市场无需先克隆 Vibekits。
+安装你选择的 Codex、Claude Code、DSH 或 Antigravity（`agy` CLI），并完成相应的登录或模型提供方配置。你还需要访问 GitHub 的网络。在希望处理的项目中打开客户端即可，使用市场或直装命令无需先克隆 Vibekits。
 
 StarBridge 另需 `python3`、`uv` 等运行环境；算例操作还需要 Linux、适配的 STAR-CCM+ 安装和许可证。完整要求见其[分发说明](https://github.com/Laxpud/StarBridge/blob/main/docs/distribution.md)。
 
 ## 快速开始
 
-按所用客户端选择下面的安装入口。Codex 与 Claude Code 以 `agent-docs-maintainer` 演示安装；DSH 收录三个 Agent 插件和 StarBridge。各客户端的具体条目见[插件列表](#插件列表)。
+按所用客户端选择下面的安装入口。Codex 与 Claude Code 以 `agent-docs-maintainer` 演示安装；DSH 收录三个 Agent 插件和 StarBridge；Antigravity 当前仅收录 `agent-docs-maintainer` 的独立仓库直装入口。各客户端的具体条目见[插件列表](#插件列表)。
 
 ### 在 Codex 或 Claude Code 中安装
 
@@ -82,20 +82,32 @@ https://raw.githubusercontent.com/Laxpud/my-awesome-vibekits/main/dsh/index.json
 
 找到所需插件，安装 `@laxpud/agent-docs-maintainer`、`@laxpud/agent-task-resume`、`@laxpud/agent-dev-standards` 或 `@laxpud/dsh-starbridge`。StarBridge 声明支持官方 DSH `0.2.1-rc.2`。运行环境配置和更新方式见 [StarBridge 分发说明](https://github.com/Laxpud/StarBridge/blob/main/docs/distribution.md)。
 
+<a id="install-in-antigravity"></a>
+
+### 在 Antigravity（AGY）中安装
+
+Antigravity 目前不支持添加第三方自定义插件市场，需通过 `agy` CLI 从对应独立插件仓库直接安装。当前已收录 `agent-docs-maintainer`：
+
+```bash
+agy plugin install https://github.com/Laxpud/agent-docs-maintainer
+```
+
+安装完成后，新开会话即可使用（也可用 `agy plugin list` 检查状态）。其他插件暂未在此提供 Antigravity 入口。
+
 **独立安装 Skill：**通过插件市场安装会获取整个插件包。若只想直接安装选定的技能，请从下方插件仓库查看其提供的安装说明与客户端支持范围。使用 `npx skills` 等工具时，安装、更新和移除操作见[官方说明](https://github.com/vercel-labs/skills)；具体支持情况以独立仓库为准。
 
 ## 插件列表
 
 插件标题链接到对应仓库，技能名称链接到其操作说明；标题旁的插件 ID 用于在 Codex 与 Claude Code 的 `laxpud-vibekits` 市场中查找插件，DSH 包名见上方安装说明。
 
-| 插件 | Codex | Claude Code | DSH |
-| --- | --- | --- | --- |
-| Agent Docs Maintainer | 已收录 | 已收录 | 已收录 |
-| Agent Task Resume | 已收录 | 已收录 | 已收录 |
-| Agent Dev Standards | 已收录 | 已收录 | 已收录 |
-| StarBridge | 已收录 | 已收录 | 已收录 |
+| 插件 | Codex | Claude Code | DSH | Antigravity |
+| --- | --- | --- | --- | --- |
+| Agent Docs Maintainer | 已收录 | 已收录 | 已收录 | 仓库直装 |
+| Agent Task Resume | 已收录 | 已收录 | 已收录 | — |
+| Agent Dev Standards | 已收录 | 已收录 | 已收录 | — |
+| StarBridge | 已收录 | 已收录 | 已收录 | — |
 
-“已收录”表示提供对应分发入口，运行条件和工作流支持范围以各插件仓库为准。
+“已收录”表示提供对应市场分发入口，“仓库直装”表示通过独立仓库 URL 直接安装，运行条件和工作流支持范围以各插件仓库为准。
 
 ### [Agent Docs Maintainer](https://github.com/Laxpud/agent-docs-maintainer)（`agent-docs-maintainer`）
 

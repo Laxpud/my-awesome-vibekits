@@ -32,6 +32,7 @@ CODEX_INTERFACE_METADATA_FIELDS = (
     "termsOfServiceUrl", "composerIconUrl", "logoUrl", "logoUrlDark", "screenshotUrls",
 )
 MANIFEST_METADATA_FIELDS = ("author", "homepage", "repository", "license")
+ANTIGRAVITY_MANIFEST_PATHS = ("plugin.json", ".antigravity-plugin/plugin.json")
 
 
 class CatalogError(RuntimeError):
@@ -88,6 +89,14 @@ class PluginSpec:
     github: dict[str, str]
     manifest_metadata: dict[str, Any] | None = None
     dsh: dict[str, Any] | None = None
+    antigravity: dict[str, Any] | None = None
+
+    @property
+    def antigravity_install_url(self) -> str | None:
+        """返回 Antigravity 独立仓库直装所需的 GitHub URL。"""
+        if self.antigravity is None:
+            return None
+        return f"https://github.com/{self.github['repo']}"
 
     @property
     def source(self) -> dict[str, str]:
@@ -338,6 +347,28 @@ def parse_catalog(raw: Any) -> PluginCatalog:
                 if "path" in source_data:
                     _safe_relative(_string(source_data["path"], "dsh.source.path"), "dsh.source.path")
 
+        # Antigravity 当前不支持第三方自定义市场；此处只登记独立仓库直装与 manifest 校验。
+        antigravity = None
+        if "antigravity" in platforms:
+            antigravity = deepcopy(
+                _mapping(platforms["antigravity"], f"{field}.platforms.antigravity")
+            )
+            if set(antigravity) != {"installMethod", "manifest"}:
+                raise CatalogError(
+                    f"{field}.platforms.antigravity: expected installMethod and manifest"
+                )
+            if antigravity.get("installMethod") != "github-url":
+                raise CatalogError(
+                    f"{field}.platforms.antigravity.installMethod: expected 'github-url'"
+                )
+            manifest = _string(
+                antigravity.get("manifest"), f"{field}.platforms.antigravity.manifest"
+            )
+            if manifest not in ANTIGRAVITY_MANIFEST_PATHS:
+                raise CatalogError(
+                    f"{field}.platforms.antigravity.manifest: expected one of {ANTIGRAVITY_MANIFEST_PATHS}"
+                )
+
         # 3. 保存可独立生成三端目录的收录快照，不访问插件源码。
         plugins.append(
             PluginSpec(
@@ -352,6 +383,7 @@ def parse_catalog(raw: Any) -> PluginCatalog:
                 github,
                 manifest_metadata,
                 dsh,
+                antigravity,
             )
         )
 

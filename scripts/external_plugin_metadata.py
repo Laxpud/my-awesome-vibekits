@@ -16,7 +16,7 @@ from typing import Any
 
 from scripts.check_codex_install import (
     SmokeTestError, clone_remote, git_output, repository_slug,
-    validate_dsh_package, validate_dsh_releases,
+    validate_antigravity_manifest, validate_dsh_package, validate_dsh_releases,
 )
 from scripts.plugin_catalog import (
     CATALOG_PATH,
@@ -102,6 +102,10 @@ def _update_entry(entry: dict[str, Any], plugin: PluginSpec, plugin_root: Path) 
         entry["platforms"]["claude"]["author"] = deepcopy(claude["author"])
     else:
         entry["platforms"]["claude"].pop("author", None)
+    if plugin.antigravity is not None:
+        validate_antigravity_manifest(
+            plugin_root, plugin, entry["version"], entry["description"], plugin.id
+        )
 
 
 @dataclass
@@ -227,7 +231,7 @@ def _print_summary(before: dict[str, Any], after: dict[str, Any]) -> None:
     print(f"SUMMARY: {after['id']} version={before['version']} -> {after['version']}; "
           f"skills_added={sorted(new_skills - old_skills)}; skills_removed={sorted(old_skills - new_skills)}; "
           f"changed_fields={changed}")
-    for platform in ("codex", "claude", "dsh"):
+    for platform in ("codex", "claude", "dsh", "antigravity"):
         old = before["platforms"].get(platform, {})
         new = after["platforms"].get(platform, {})
         fields = sorted(key for key in old.keys() | new.keys() if old.get(key) != new.get(key))

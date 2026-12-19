@@ -117,6 +117,10 @@
               "url": "https://github.com/Laxpud/agent-docs-maintainer"
             }
           }
+        },
+        "antigravity": {
+          "installMethod": "github-url",
+          "manifest": ".antigravity-plugin/plugin.json"
         }
       },
       "source": {

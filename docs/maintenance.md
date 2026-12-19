@@ -23,6 +23,8 @@ python3 scripts/sync_plugin_metadata.py --write
 
 已登记 DSH 的插件会从所选远端 `repo/ref` 的同一 checkout 读取 `package.json` 和完整 Git SHA，成套准备包版本、commit、`engines.dsh` 及包的展示字段。包名须与市场登记一致，包版本须与同一 checkout 的双端 manifest 一致，兼容范围须为非空字符串；缺失声明不会默认放宽为 `*`。未登记 DSH 的插件不要求提供该文件，也不会自动加入 DSH 市场。本地尚未推送的声明不会进入远端快照。
 
+已登记 `platforms.antigravity` 的插件在 `--fetch-external` 与 `--check-external` 中会顺带核对外部 Antigravity manifest 的身份、版本、描述、仓库地址与 `logo` 路径；Antigravity 当前不支持第三方自定义市场，不会生成额外的市场索引文件。
+
 预览先列出版本、commit、兼容范围、技能增删与字段变化，再输出 JSON diff。已有发布记录按以下规则保留：
 
 - **同版本、同来源、同兼容范围：** 保留原记录及发布时间，允许更新插件级展示快照。

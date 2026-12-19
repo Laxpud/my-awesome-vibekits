@@ -50,6 +50,7 @@ flowchart LR
 | `plugins[].platforms.codex` | 安装与认证策略、展示开关及允许携带的 `interface` 展示字段。 |
 | `plugins[].platforms.claude` | Claude Code 的分类、标签及发布者快照。 |
 | `plugins[].platforms.dsh` | 可选的 DSH 包身份 `name`、展示快照 `metadata` 及逐版本 `versions` 列表。 |
+| `plugins[].platforms.antigravity` | 可选的 Antigravity 登记：`installMethod`（当前仅 `"github-url"`）与 `manifest`（`"plugin.json"` 或 `".antigravity-plugin/plugin.json"`），用于记录独立仓库直装与外部校验。 |
 
 `repo` 不含 `.git` 后缀；`ref` 不得以短横线开头或包含空白、控制字符。技能路径拒绝绝对路径、越界路径和反斜杠。详细校验以 [`parse_catalog`](../../scripts/plugin_catalog.py) 为准；离线解析不会访问外部包。
 
@@ -79,6 +80,10 @@ Codex 的 `platforms.codex.marketplaceMetadata: true` 让市场条目附带安�
 
 生成器输出 [`dsh/index.json`](../../dsh/index.json)；DSH 原生支持其他来源，但本 catalog 当前只实现同仓库 Git 来源。默认预览不写文件；待补预览返回 `2`，写入时发现待补返回 `1` 并拒绝所有文件变更，具体补充时间的格式见[维护指南](../maintenance.md#为新版本补充发布时间)。
 
+### Antigravity 直装登记
+
+Antigravity 当前不支持订阅第三方自定义插件市场，因此本仓库不生成第四份市场索引文件。对已适配 Antigravity 的插件，[`plugin-catalog.json`](../../plugin-catalog.json) 通过可选的 `platforms.antigravity` 记录 `installMethod: "github-url"` 和外部 `manifest` 路径；用户通过 `agy plugin install https://github.com/<owner>/<repo>` 从独立仓库直装，`--check-external` 与 `--fetch-external` 则核对对应 manifest 的身份、版本、描述、仓库地址、图标路径及推荐提示词格式。未登记该字段的插件不参与 Antigravity 校验。
+
 ### 快照回填与失败处理
 
 1. 按 catalog 的 `repo/ref` 克隆选中的独立仓库到临时目录，在同一 checkout 中读取双端 manifest 和 `skills/*/SKILL.md`，不执行插件脚本。
@@ -98,7 +103,7 @@ Codex 的 `platforms.codex.marketplaceMetadata: true` 让市场条目附带安�
 | --- | --- | --- |
 | 元数据生成一致性 | catalog 可解析，三端目录（Codex / Claude marketplace 与 `dsh/index.json`）与当前生成规则一致。 | 外部仓库当前内容、客户端展示。 |
 | 本地安装契约 | Codex 市场身份与完整条目集合、来源、策略、分类，以及双语 README 的安装入口正确。 | 实际包内文件、真实安装。 |
-| `--check-external` | 临时读取外部双端 manifest 的身份、版本、描述、仓库地址，核对 Codex `skills` 路径和 catalog 承诺的全部技能入口；逐条 checkout DSH 发布 SHA，核对包身份、版本、兼容范围和 patch，以及该提交的双端版本。 | 发布时间证据真实性、额外技能是否未收录、完整 manifest schema、技能行为、客户端生命周期；使用本地覆盖的插件不检查历史 SHA。 |
+| `--check-external` | 临时读取外部双端 manifest 的身份、版本、描述、仓库地址，核对 Codex `skills` 路径和 catalog 承诺的全部技能入口；逐条 checkout DSH 发布 SHA，核对包身份、版本、兼容范围和 patch，以及该提交的双端版本；对已登记 `platforms.antigravity` 的插件核对 Antigravity manifest 的身份、版本、描述、仓库地址、`logo` 存在性及 `suggestedPrompts` 格式。 | 发布时间证据真实性、额外技能是否未收录、完整 manifest schema、技能行为、客户端生命周期；使用本地覆盖的插件不检查历史 SHA。 |
 | `--remote` | 从聚合市场远端 checkout 执行同一安装契约检查；是否读取外部包仍由 `--check-external` 决定。 | 尚未推送的本地文档、客户端安装。 |
 | 真实客户端验证 | 在指定客户端、版本与配置中观察到的展示、安装、加载或生命周期结果。 | 其他客户端或未经操作的生命周期环节。 |
 

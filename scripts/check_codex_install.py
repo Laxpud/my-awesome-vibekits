@@ -146,6 +146,63 @@ def validate_dsh_releases(plugin: PluginSpec, checkout: Path) -> None:
             git_output(checkout, "checkout", "--detach", original)
 
 
+def validate_antigravity_manifest(
+    plugin_root: Path,
+    plugin: PluginSpec,
+    version: str,
+    description: str,
+    prefix: str,
+) -> dict[str, Any]:
+    """核对已登记 Antigravity 插件的 manifest 身份、版本、仓库与资源路径。"""
+    if plugin.antigravity is None:
+        return {}
+    manifest_rel = plugin.antigravity["manifest"]
+    manifest_file = plugin_root / manifest_rel
+    if not manifest_file.resolve().is_relative_to(plugin_root.resolve()):
+        raise SmokeTestError(f"{prefix}: Antigravity manifest escapes plugin root")
+    manifest = load_json(manifest_file)
+    expected_fields = {
+        "name": plugin.id,
+        "version": version,
+        "description": description,
+    }
+    for field, expected in expected_fields.items():
+        if manifest.get(field) != expected:
+            raise SmokeTestError(
+                f"{prefix}: Antigravity manifest.{field} is {manifest.get(field)!r}; expected {expected!r}"
+            )
+    repository = manifest.get("repository")
+    repo_url = repository.get("url") if isinstance(repository, dict) else repository
+    repo_slug = repository_slug(
+        require_string(repo_url, f"{prefix}: Antigravity manifest.repository").removeprefix("git+")
+    )
+    if repo_slug != plugin.github["repo"]:
+        raise SmokeTestError(
+            f"{prefix}: Antigravity manifest.repository does not match source repository"
+        )
+    if "logo" in manifest:
+        logo = require_string(manifest["logo"], f"{prefix}: Antigravity manifest.logo")
+        logo_path = Path(logo)
+        if logo_path.is_absolute() or "\\" in logo or "://" in logo:
+            raise SmokeTestError(
+                f"{prefix}: Antigravity manifest.logo must be a relative POSIX path"
+            )
+        resolved_logo = (plugin_root / logo_path).resolve()
+        if not resolved_logo.is_relative_to(plugin_root.resolve()) or not resolved_logo.is_file():
+            raise SmokeTestError(
+                f"{prefix}: Antigravity manifest.logo is missing or escapes plugin root"
+            )
+    if "suggestedPrompts" in manifest:
+        prompts = manifest["suggestedPrompts"]
+        if not isinstance(prompts, list) or not all(
+            isinstance(item, str) and item.strip() for item in prompts
+        ):
+            raise SmokeTestError(
+                f"{prefix}: Antigravity manifest.suggestedPrompts must be non-empty strings"
+            )
+    return manifest
+
+
 def _entries(marketplace: dict[str, Any], path: Path) -> dict[str, dict[str, Any]]:
     raw_entries = marketplace.get("plugins")
     if not isinstance(raw_entries, list):
@@ -204,7 +261,12 @@ def _validate_plugin(
         clone_remote(source["url"], plugin.github.get("ref"), plugin_root)
         _validate_payload(plugin_root, plugin, prefix, slug)
         validate_dsh_releases(plugin, plugin_root)
-    return f"{slug} (external manifests, all skills and pinned DSH releases verified)"
+    verified = ["external manifests", "all skills"]
+    if plugin.dsh is not None:
+        verified.append("pinned DSH releases")
+    if plugin.antigravity is not None:
+        verified.append("Antigravity manifest")
+    return f"{slug} ({', '.join(verified)} verified)"
 
 
 def _validate_payload(
@@ -244,6 +306,11 @@ def _validate_payload(
     if plugin.dsh is not None:
         # 这里只核对当前分支／本地覆盖的包；历史范围在各自固定提交中独立核对。
         validate_dsh_package(plugin_root, plugin.dsh["name"], plugin.version)
+
+    if plugin.antigravity is not None:
+        validate_antigravity_manifest(
+            plugin_root, plugin, plugin.version, plugin.description, prefix
+        )
 
     missing_skills = [
         skill for skill in plugin.required_skills if not (plugin_root / skill).is_file()
