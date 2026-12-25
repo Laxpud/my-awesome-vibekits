@@ -65,9 +65,9 @@
     {
       "name": "@laxpud/agent-dev-standards",
       "title": "Agent Dev Standards",
-      "description": "Development standards and practices for AI coding agents, tailored to personal preferences.",
-      "author": "Laxpud",
+      "description": "Agent Skill design and code comment review skills with their original invocation policies.",
       "homepage": "https://github.com/Laxpud/agent-dev-standards",
+      "author": "Laxpud",
       "repository": {
         "url": "https://github.com/Laxpud/agent-dev-standards"
       },
@@ -82,6 +82,18 @@
           },
           "engines": {
             "dsh": ">=0.2.1-rc.2 <0.3.0"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798182422,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Laxpud/agent-dev-standards",
+            "commit": "4152b72c219ce9bbf093a60ffe1b23ae19f9f7c8"
+          },
+          "engines": {
+            "dsh": "*"
           }
         }
       ]

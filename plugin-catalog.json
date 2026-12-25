@@ -218,17 +218,15 @@
     },
     {
       "id": "agent-dev-standards",
-      "version": "1.2.0",
+      "version": "0.1.0",
       "description": "Development standards and practices for AI coding agents, tailored to personal preferences.",
       "category": "Productivity",
       "keywords": [
+        "agent-skills",
+        "skill-design",
         "code-quality",
         "comments",
-        "documentation",
-        "python",
-        "uv",
-        "hatchling",
-        "pyproject"
+        "documentation"
       ],
       "skills": [
         {
@@ -236,8 +234,8 @@
           "path": "skills/code-comment-standard"
         },
         {
-          "id": "pyproject-standard",
-          "path": "skills/pyproject-standard"
+          "id": "agent-skill-standard",
+          "path": "skills/agent-skill-standard"
         }
       ],
       "platforms": {
@@ -247,7 +245,7 @@
           "marketplaceMetadata": true,
           "displayName": "Agent Dev Standards",
           "shortDescription": "Development standards and personal preferences",
-          "longDescription": "Development standards and practices for AI coding agents, tailored to personal preferences. Currently includes code-comment review and uv/hatchling Python project configuration.",
+          "longDescription": "Development standards and practices for AI coding agents, tailored to personal preferences. Currently includes Agent Skill design/review and code-comment review.",
           "developerName": "Laxpud",
           "category": "Productivity",
           "capabilities": [
@@ -255,21 +253,19 @@
           ],
           "websiteURL": "https://github.com/Laxpud/agent-dev-standards",
           "defaultPrompt": [
-            "Use $agent-dev-standards:code-comment-standard to review comments in the requested files. Explain specific reading gaps and show focused rewrites without editing files.",
-            "Use $agent-dev-standards:pyproject-standard to review this Python project configuration."
+            "Use $agent-dev-standards:agent-skill-standard to review or design the requested Agent Skill, focusing on trigger boundaries, layered structure, and prompt hygiene.",
+            "Use $agent-dev-standards:code-comment-standard to review the requested code comments and suggest focused rewrites."
           ],
           "brandColor": "#2563EB"
         },
         "claude": {
           "category": "workflow",
           "tags": [
+            "agent-skills",
+            "skill-design",
             "code-quality",
             "comments",
-            "documentation",
-            "python",
-            "uv",
-            "hatchling",
-            "pyproject"
+            "documentation"
           ],
           "author": {
             "name": "Laxpud"
@@ -287,8 +283,31 @@
                 "url": "https://github.com/Laxpud/agent-dev-standards",
                 "commit": "826bcd6d6ee0104675b0784b40b0c9a9ceaa70d2"
               }
+            },
+            {
+              "version": "0.1.0",
+              "source": {
+                "type": "git",
+                "url": "https://github.com/Laxpud/agent-dev-standards",
+                "commit": "4152b72c219ce9bbf093a60ffe1b23ae19f9f7c8"
+              },
+              "engines": "*",
+              "publishTimestamp": 1798182422,
+              "publishEvidence": "https://github.com/Laxpud/agent-dev-standards/releases/tag/v0.1.0"
             }
-          ]
+          ],
+          "metadata": {
+            "description": "Agent Skill design and code comment review skills with their original invocation policies.",
+            "homepage": "https://github.com/Laxpud/agent-dev-standards",
+            "author": "Laxpud",
+            "repository": {
+              "url": "https://github.com/Laxpud/agent-dev-standards"
+            }
+          }
+        },
+        "antigravity": {
+          "installMethod": "github-url",
+          "manifest": ".antigravity-plugin/plugin.json"
         }
       },
       "source": {

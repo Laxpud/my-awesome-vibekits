@@ -9,7 +9,7 @@
 <h1>Vibekits</h1>
 
 <p><strong>面向 AI 工程工作流的个人插件市场</strong><br />
-<sub>项目文档 · 代码注释 · Python 项目 · 任务续跑 · STAR-CCM+</sub></p>
+<sub>项目文档 · Agent Skill · 代码注释 · 任务续跑 · STAR-CCM+</sub></p>
 
 <p>
   <a href="#在-codex-或-claude-code-中安装"><picture><source media="(prefers-color-scheme: dark)" srcset="https://badgewind.agmmnn.workers.dev/Codex_CLI?font=inter&amp;textShadow=false&amp;badgeStyle=h-(32px)%2Crounded-full%2Cborder%2Cborder-solid%2Cborder-(@58446D)%2Cbg-(@2B223A)%2Ctext-(@E5D8FA)&amp;leftStyle=h-full%2Cbg-transparent%2Crounded-full%2Cpx-3%2Cpy-0%2Ctext-(12px)%2Cleading-(16px)%2Cfont-medium&amp;icon=logos:codex-dark&amp;iconStyle=w-(15px)%2Ch-(15px)%2Cmr-(5px)%2C-translate-y-(0.75px)%2Ctext-(@FFFFFF)" /><img height="32" src="https://badgewind.agmmnn.workers.dev/Codex_CLI?font=inter&amp;textShadow=false&amp;badgeStyle=h-(32px)%2Crounded-full%2Cborder%2Cborder-solid%2Cborder-(@D7C7ED)%2Cbg-(@F3EDFC)%2Ctext-(@59416F)&amp;leftStyle=h-full%2Cbg-transparent%2Crounded-full%2Cpx-3%2Cpy-0%2Ctext-(12px)%2Cleading-(16px)%2Cfont-medium&amp;icon=logos:codex&amp;iconStyle=w-(15px)%2Ch-(15px)%2Cmr-(5px)%2C-translate-y-(0.75px)%2Ctext-(@111111)" alt="Codex CLI" /></picture></a>
@@ -40,7 +40,7 @@ StarBridge 另需 `python3`、`uv` 等运行环境；算例操作还需要 Linux
 
 ## 快速开始
 
-按所用客户端选择下面的安装入口。Codex 与 Claude Code 以 `agent-docs-maintainer` 演示安装；DSH 收录三个 Agent 插件和 StarBridge；Antigravity 当前仅收录 `agent-docs-maintainer` 的独立仓库直装入口。各客户端的具体条目见[插件列表](#插件列表)。
+按所用客户端选择下面的安装入口。Codex 与 Claude Code 以 `agent-docs-maintainer` 演示安装；DSH 收录三个 Agent 插件和 StarBridge；Antigravity 当前收录 `agent-docs-maintainer` 与 `agent-dev-standards` 的独立仓库直装入口。各客户端的具体条目见[插件列表](#插件列表)。
 
 ### 在 Codex 或 Claude Code 中安装
 
@@ -86,10 +86,11 @@ https://raw.githubusercontent.com/Laxpud/my-awesome-vibekits/main/dsh/index.json
 
 ### 在 Antigravity（AGY）中安装
 
-Antigravity 目前不支持添加第三方自定义插件市场，需通过 `agy` CLI 从对应独立插件仓库直接安装。当前已收录 `agent-docs-maintainer`：
+Antigravity 目前不支持添加第三方自定义插件市场，需通过 `agy` CLI 从对应独立插件仓库直接安装。当前已收录 `agent-docs-maintainer` 与 `agent-dev-standards`：
 
 ```bash
 agy plugin install https://github.com/Laxpud/agent-docs-maintainer
+agy plugin install https://github.com/Laxpud/agent-dev-standards
 ```
 
 安装完成后，新开会话即可使用（也可用 `agy plugin list` 检查状态）。其他插件暂未在此提供 Antigravity 入口。
@@ -104,7 +105,7 @@ agy plugin install https://github.com/Laxpud/agent-docs-maintainer
 | --- | --- | --- | --- | --- |
 | Agent Docs Maintainer | 已收录 | 已收录 | 已收录 | 仓库直装 |
 | Agent Task Resume | 已收录 | 已收录 | 已收录 | — |
-| Agent Dev Standards | 已收录 | 已收录 | 已收录 | — |
+| Agent Dev Standards | 已收录 | 已收录 | 已收录 | 仓库直装 |
 | StarBridge | 已收录 | 已收录 | 已收录 | — |
 
 “已收录”表示提供对应市场分发入口，“仓库直装”表示通过独立仓库 URL 直接安装，运行条件和工作流支持范围以各插件仓库为准。
@@ -128,12 +129,12 @@ agy plugin install https://github.com/Laxpud/agent-docs-maintainer
 
 ### [Agent Dev Standards](https://github.com/Laxpud/agent-dev-standards)（`agent-dev-standards`）
 
-用于代码注释审查与 Python 项目配置的开发规范。
+用于 Agent Skill 设计审查与代码注释改进的开发规范。
 
 | Skill | 一句话介绍 |
 | --- | --- |
-| [code-comment-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/code-comment-standard/SKILL.md) | 审查和改进代码注释，交代处理过程与数据含义。 |
-| [pyproject-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/pyproject-standard/SKILL.md) | 审查 Python 项目元数据及 uv/hatchling 配置。 |
+| [agent-skill-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/agent-skill-standard/SKILL.md) | 设计、编写、审查或重构 Agent Skill，内置 `audit_skills.py` 校验脚本（允许隐式调用）。 |
+| [code-comment-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/code-comment-standard/SKILL.md) | 仅显式调用，审查和改进代码注释、docstring 与接口契约说明。 |
 
 ### [StarBridge](https://github.com/Laxpud/StarBridge)（`starbridge`）
 

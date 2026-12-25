@@ -9,7 +9,7 @@
 <h1>Vibekits</h1>
 
 <p><strong>A personal plugin marketplace for AI engineering workflows</strong><br />
-<sub>Documentation · Code comments · Python projects · Task resumption · STAR-CCM+</sub></p>
+<sub>Documentation · Agent skills · Code comments · Task resumption · STAR-CCM+</sub></p>
 
 <p>
   <a href="#install-in-codex-or-claude-code"><picture><source media="(prefers-color-scheme: dark)" srcset="https://badgewind.agmmnn.workers.dev/Codex_CLI?font=inter&amp;textShadow=false&amp;badgeStyle=h-(32px)%2Crounded-full%2Cborder%2Cborder-solid%2Cborder-(@58446D)%2Cbg-(@2B223A)%2Ctext-(@E5D8FA)&amp;leftStyle=h-full%2Cbg-transparent%2Crounded-full%2Cpx-3%2Cpy-0%2Ctext-(12px)%2Cleading-(16px)%2Cfont-medium&amp;icon=logos:codex-dark&amp;iconStyle=w-(15px)%2Ch-(15px)%2Cmr-(5px)%2C-translate-y-(0.75px)%2Ctext-(@FFFFFF)" /><img height="32" src="https://badgewind.agmmnn.workers.dev/Codex_CLI?font=inter&amp;textShadow=false&amp;badgeStyle=h-(32px)%2Crounded-full%2Cborder%2Cborder-solid%2Cborder-(@D7C7ED)%2Cbg-(@F3EDFC)%2Ctext-(@59416F)&amp;leftStyle=h-full%2Cbg-transparent%2Crounded-full%2Cpx-3%2Cpy-0%2Ctext-(12px)%2Cleading-(16px)%2Cfont-medium&amp;icon=logos:codex&amp;iconStyle=w-(15px)%2Ch-(15px)%2Cmr-(5px)%2C-translate-y-(0.75px)%2Ctext-(@111111)" alt="Codex CLI" /></picture></a>
@@ -40,7 +40,7 @@ StarBridge has additional runtime requirements, including `python3` and `uv`; si
 
 ## Quick Start
 
-Choose the installation section for your client. The Codex and Claude Code example uses `agent-docs-maintainer`; DSH lists the three Agent plugins and StarBridge; Antigravity currently lists direct repository installation for `agent-docs-maintainer` only. See the [Plugin List](#plugin-list) for each client's entries.
+Choose the installation section for your client. The Codex and Claude Code example uses `agent-docs-maintainer`; DSH lists the three Agent plugins and StarBridge; Antigravity currently lists direct repository installation for `agent-docs-maintainer` and `agent-dev-standards`. See the [Plugin List](#plugin-list) for each client's entries.
 
 ### Install in Codex or Claude Code
 
@@ -86,10 +86,11 @@ Find the plugin you need and install `@laxpud/agent-docs-maintainer`, `@laxpud/a
 
 ### Install in Antigravity (AGY)
 
-Antigravity does not currently support adding third-party custom plugin marketplaces; install supported plugins directly from their independent repositories via the `agy` CLI. Currently `agent-docs-maintainer` is listed:
+Antigravity does not currently support adding third-party custom plugin marketplaces; install supported plugins directly from their independent repositories via the `agy` CLI. Currently `agent-docs-maintainer` and `agent-dev-standards` are listed:
 
 ```bash
 agy plugin install https://github.com/Laxpud/agent-docs-maintainer
+agy plugin install https://github.com/Laxpud/agent-dev-standards
 ```
 
 After installation, start a new session to load the plugin (you can check status with `agy plugin list`). Other plugins are not listed for Antigravity yet.
@@ -104,7 +105,7 @@ Each plugin heading links to its repository; each skill links to its own instruc
 | --- | --- | --- | --- | --- |
 | Agent Docs Maintainer | Listed | Listed | Listed | Direct install |
 | Agent Task Resume | Listed | Listed | Listed | — |
-| Agent Dev Standards | Listed | Listed | Listed | — |
+| Agent Dev Standards | Listed | Listed | Listed | Direct install |
 | StarBridge | Listed | Listed | Listed | — |
 
 “Listed” identifies a marketplace distribution entry, and “Direct install” identifies direct installation from the independent repository URL; runtime requirements and supported workflows are documented in each plugin repository.
@@ -128,12 +129,12 @@ Explicitly invoked workflows for continuing authorized Codex tasks after quota r
 
 ### [Agent Dev Standards](https://github.com/Laxpud/agent-dev-standards) (`agent-dev-standards`)
 
-Development standards for reviewing code comments and Python project configuration.
+Development standards for designing Agent Skills and reviewing code comments.
 
 | Skill | What it does |
 | --- | --- |
-| [code-comment-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/code-comment-standard/SKILL.md) | Review and improve comments that explain code behavior and data meaning. |
-| [pyproject-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/pyproject-standard/SKILL.md) | Review Python project metadata and uv/hatchling configuration. |
+| [agent-skill-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/agent-skill-standard/SKILL.md) | Design, author, review, or refactor Agent Skills, with a bundled `audit_skills.py` validator (allows implicit invocation). |
+| [code-comment-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/code-comment-standard/SKILL.md) | Review and improve code comments, docstrings, and interface contracts when explicitly invoked. |
 
 ### [StarBridge](https://github.com/Laxpud/StarBridge) (`starbridge`)
 
