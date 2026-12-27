@@ -16,8 +16,8 @@
   "plugins": [
     {
       "id": "agent-docs-maintainer",
-      "version": "0.1.0",
-      "description": "Minimal project progress and plan/spec storage, with shared document rules and a zero-dependency audit script for explicit README, usage/reference, changelog, planning, architecture, guidance, and organization workflows.",
+      "version": "0.2.0",
+      "description": "Minimal project progress and plan/spec/discussion storage, with shared document rules and a zero-dependency audit script for explicit README, usage/reference, changelog, planning, architecture, guidance, and organization workflows.",
       "category": "Productivity",
       "keywords": [
         "documentation",
@@ -28,6 +28,7 @@
         "roadmap",
         "milestone",
         "backlog",
+        "discussions",
         "architecture",
         "mermaid",
         "adr",
@@ -52,7 +53,7 @@
           "marketplaceMetadata": true,
           "displayName": "Agent Docs Maintainer",
           "shortDescription": "Minimal progress, plan storage, and documentation",
-          "longDescription": "Track project progress and handle plan/spec file requests. An explicit documentation skill covers setup, refactoring, README, usage/reference guides, changelogs, planning, architecture and ADRs, Monorepo layouts, and project guidance using shared references and a zero-dependency audit script.",
+          "longDescription": "Track project progress and handle plan, spec, and discussion/design file requests. An explicit documentation skill covers setup, refactoring, README, usage/reference guides, changelogs, planning, architecture and ADRs, Monorepo layouts, and project guidance using shared references and a zero-dependency audit script.",
           "developerName": "Laxpud",
           "category": "Productivity",
           "capabilities": [
@@ -63,10 +64,10 @@
             "Use $agent-docs-maintainer:project-docs to initialize a minimal documentation baseline for this repository.",
             "Use $agent-docs-maintainer:project-docs to audit or reorganize this repository's documentation structure and ownership.",
             "Use $agent-docs-maintainer:project-docs to create or maintain the README, official translations, and task-based usage guide.",
-            "Use $agent-docs-maintainer:project-docs to organize TODO, roadmap, milestones, backlog, and plan/spec storage and archiving without rewriting plan/spec content.",
+            "Use $agent-docs-maintainer:project-docs to organize TODO, roadmap, milestones, backlog, and plan/spec/discussion storage and archiving without rewriting historical content.",
             "Use $agent-docs-maintainer:project-docs to maintain current or target architecture, Mermaid diagrams, and ADRs.",
             "Use $agent-docs-maintainer:project-docs to create or refine AGENTS.md, scoped rules, and CLAUDE.md (@AGENTS.md import).",
-            "Use $agent-docs-maintainer:project-docs-progress to continue the current task with minimal progress, or create, save, and link a project plan/spec file using project storage conventions."
+            "Use $agent-docs-maintainer:project-docs-progress to continue the current task with minimal progress, or create, save, and link a project plan, spec, or discussion file using project storage conventions."
           ],
           "brandColor": "#2563EB"
         },
@@ -107,6 +108,17 @@
               "engines": "*",
               "publishTimestamp": 1797600112,
               "publishEvidence": "https://github.com/Laxpud/agent-docs-maintainer/releases/tag/v0.1.0"
+            },
+            {
+              "version": "0.2.0",
+              "source": {
+                "type": "git",
+                "url": "https://github.com/Laxpud/agent-docs-maintainer",
+                "commit": "98fba6084dcccc0682f685b49835cb3927162a20"
+              },
+              "engines": "*",
+              "publishTimestamp": 1798303741,
+              "publishEvidence": "https://github.com/Laxpud/agent-docs-maintainer/releases/tag/v0.2.0"
             }
           ],
           "metadata": {
@@ -218,7 +230,7 @@
     },
     {
       "id": "agent-dev-standards",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Development standards and practices for AI coding agents, tailored to personal preferences.",
       "category": "Productivity",
       "keywords": [
@@ -226,7 +238,10 @@
         "skill-design",
         "code-quality",
         "comments",
-        "documentation"
+        "documentation",
+        "git",
+        "release",
+        "semver"
       ],
       "skills": [
         {
@@ -236,6 +251,10 @@
         {
           "id": "agent-skill-standard",
           "path": "skills/agent-skill-standard"
+        },
+        {
+          "id": "git-release-standard",
+          "path": "skills/git-release-standard"
         }
       ],
       "platforms": {
@@ -245,7 +264,7 @@
           "marketplaceMetadata": true,
           "displayName": "Agent Dev Standards",
           "shortDescription": "Development standards and personal preferences",
-          "longDescription": "Development standards and practices for AI coding agents, tailored to personal preferences. Currently includes Agent Skill design/review and code-comment review.",
+          "longDescription": "Development standards and practices for AI coding agents, tailored to personal preferences. Currently includes Agent Skill design/review, code-comment review, and Git branch/SemVer release workflows.",
           "developerName": "Laxpud",
           "category": "Productivity",
           "capabilities": [
@@ -254,7 +273,8 @@
           "websiteURL": "https://github.com/Laxpud/agent-dev-standards",
           "defaultPrompt": [
             "Use $agent-dev-standards:agent-skill-standard to review or design the requested Agent Skill, focusing on trigger boundaries, layered structure, and prompt hygiene.",
-            "Use $agent-dev-standards:code-comment-standard to review the requested code comments and suggest focused rewrites."
+            "Use $agent-dev-standards:code-comment-standard to review the requested code comments and suggest focused rewrites.",
+            "Use $agent-dev-standards:git-release-standard to set up branch/release rules or prepare a SemVer release."
           ],
           "brandColor": "#2563EB"
         },
@@ -294,10 +314,21 @@
               "engines": "*",
               "publishTimestamp": 1798182422,
               "publishEvidence": "https://github.com/Laxpud/agent-dev-standards/releases/tag/v0.1.0"
+            },
+            {
+              "version": "0.2.0",
+              "source": {
+                "type": "git",
+                "url": "https://github.com/Laxpud/agent-dev-standards",
+                "commit": "462e3f2506fd23c1925145525d7bf293209d3c83"
+              },
+              "engines": "*",
+              "publishTimestamp": 1798357056,
+              "publishEvidence": "Antigravity conversation 28dac702-b944-49bc-bcd4-60916feacfce: successful git push origin main v0.2.0 to https://github.com/Laxpud/agent-dev-standards.git observed at 2026-12-27T07:37:36Z"
             }
           ],
           "metadata": {
-            "description": "Agent Skill design and code comment review skills with their original invocation policies.",
+            "description": "Agent Skill design, code comment review, and Git branch/SemVer release skills with their original invocation policies.",
             "homepage": "https://github.com/Laxpud/agent-dev-standards",
             "author": "Laxpud",
             "repository": {

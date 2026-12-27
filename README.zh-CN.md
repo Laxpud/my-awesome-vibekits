@@ -129,12 +129,13 @@ agy plugin install https://github.com/Laxpud/agent-dev-standards
 
 ### [Agent Dev Standards](https://github.com/Laxpud/agent-dev-standards)（`agent-dev-standards`）
 
-用于 Agent Skill 设计审查与代码注释改进的开发规范。
+用于 Agent Skill 设计审查、代码注释改进与 Git 分支/SemVer 发版规范的开发规范。
 
 | Skill | 一句话介绍 |
 | --- | --- |
 | [agent-skill-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/agent-skill-standard/SKILL.md) | 设计、编写、审查或重构 Agent Skill，内置 `audit_skills.py` 校验脚本（允许隐式调用）。 |
 | [code-comment-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/code-comment-standard/SKILL.md) | 仅显式调用，审查和改进代码注释、docstring 与接口契约说明。 |
+| [git-release-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/git-release-standard/SKILL.md) | 仅显式调用，建立 `main`/`dev` 分支纪律、持续维护 `CHANGELOG.md`（`Unreleased`）并运行 `check_release_readiness.py` 预检脚本。 |
 
 ### [StarBridge](https://github.com/Laxpud/StarBridge)（`starbridge`）
 

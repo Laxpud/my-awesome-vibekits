@@ -35,6 +35,18 @@
           "engines": {
             "dsh": "*"
           }
+        },
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1798303741,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Laxpud/agent-docs-maintainer",
+            "commit": "98fba6084dcccc0682f685b49835cb3927162a20"
+          },
+          "engines": {
+            "dsh": "*"
+          }
         }
       ]
     },
@@ -65,7 +77,7 @@
     {
       "name": "@laxpud/agent-dev-standards",
       "title": "Agent Dev Standards",
-      "description": "Agent Skill design and code comment review skills with their original invocation policies.",
+      "description": "Agent Skill design, code comment review, and Git branch/SemVer release skills with their original invocation policies.",
       "homepage": "https://github.com/Laxpud/agent-dev-standards",
       "author": "Laxpud",
       "repository": {
@@ -91,6 +103,18 @@
             "type": "git",
             "url": "https://github.com/Laxpud/agent-dev-standards",
             "commit": "4152b72c219ce9bbf093a60ffe1b23ae19f9f7c8"
+          },
+          "engines": {
+            "dsh": "*"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1798357056,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Laxpud/agent-dev-standards",
+            "commit": "462e3f2506fd23c1925145525d7bf293209d3c83"
           },
           "engines": {
             "dsh": "*"

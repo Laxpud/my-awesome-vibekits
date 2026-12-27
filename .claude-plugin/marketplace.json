@@ -7,8 +7,8 @@
   "plugins": [
     {
       "name": "agent-docs-maintainer",
-      "description": "Minimal project progress and plan/spec storage, with shared document rules and a zero-dependency audit script for explicit README, usage/reference, changelog, planning, architecture, guidance, and organization workflows.",
-      "version": "0.1.0",
+      "description": "Minimal project progress and plan/spec/discussion storage, with shared document rules and a zero-dependency audit script for explicit README, usage/reference, changelog, planning, architecture, guidance, and organization workflows.",
+      "version": "0.2.0",
       "author": {
         "name": "Laxpud"
       },
@@ -49,7 +49,7 @@
     {
       "name": "agent-dev-standards",
       "description": "Development standards and practices for AI coding agents, tailored to personal preferences.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "Laxpud"
       },

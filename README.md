@@ -129,12 +129,13 @@ Explicitly invoked workflows for continuing authorized Codex tasks after quota r
 
 ### [Agent Dev Standards](https://github.com/Laxpud/agent-dev-standards) (`agent-dev-standards`)
 
-Development standards for designing Agent Skills and reviewing code comments.
+Development standards for designing Agent Skills, reviewing code comments, and running Git branch/SemVer release workflows.
 
 | Skill | What it does |
 | --- | --- |
 | [agent-skill-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/agent-skill-standard/SKILL.md) | Design, author, review, or refactor Agent Skills, with a bundled `audit_skills.py` validator (allows implicit invocation). |
 | [code-comment-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/code-comment-standard/SKILL.md) | Review and improve code comments, docstrings, and interface contracts when explicitly invoked. |
+| [git-release-standard](https://github.com/Laxpud/agent-dev-standards/blob/main/skills/git-release-standard/SKILL.md) | Set up `main`/`dev` branch rules, maintain `CHANGELOG.md` (`Unreleased`), and prepare SemVer releases with a bundled `check_release_readiness.py` script when explicitly invoked. |
 
 ### [StarBridge](https://github.com/Laxpud/StarBridge) (`starbridge`)
 
