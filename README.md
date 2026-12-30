@@ -139,11 +139,11 @@ Development standards for designing Agent Skills, reviewing code comments, and r
 
 ### [StarBridge](https://github.com/Laxpud/StarBridge) (`starbridge`)
 
-Inspect STAR-CCM+ cases, read objects and settings, and make controlled changes through local MCP tools. The plugin also includes a case-audit skill; see its [distribution guide](https://github.com/Laxpud/StarBridge/blob/main/docs/distribution.md) for runtime requirements and installation details.
+Inspect, modify, mesh, solve, and export local STAR-CCM+ cases through local MCP tools. The plugin also includes a STAR-CCM+ workflow skill; see its [distribution guide](https://github.com/Laxpud/StarBridge/blob/main/docs/distribution.md) for runtime requirements and installation details.
 
 | Skill | What it does |
 | --- | --- |
-| [starbridge-case-audit](https://github.com/Laxpud/StarBridge/blob/main/skills/starbridge-case-audit/SKILL.md) | Follow an audit workflow to inspect STAR-CCM+ cases and record findings and read limitations. |
+| [starbridge-starccm](https://github.com/Laxpud/StarBridge/blob/main/skills/starbridge-starccm/SKILL.md) | Operate, inspect, modify, run, or export local STAR-CCM+ simulations via the unified gateway workflow, official Javadoc/user guides, and working memory. |
 
 ## Contributing
 

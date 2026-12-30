@@ -62,6 +62,19 @@ python3 scripts/sync_plugin_metadata.py --fetch-external --plugin starbridge \
 
 证据由维护者核实；脚本只检查格式、非未来的正整数时间，以及插件／版本／commit 与本次候选的精确绑定，不声称已独立核实证据内容。重复记录、未选中或已过时 commit 的输入会报错。`publishEvidence` 保存在 catalog，不输出为 DSH 索引字段；已存在记录不会因新输入而改写时间或证据。旧记录未保存证据的，不虚构补齐。
 
+#### 自动拉取正式 GitHub Release 并汇总同步
+
+当独立插件仓库已在远端 `main` 发布正式 GitHub Release（`vX.Y.Z`，非 Draft／Prerelease，且 tag 与远端 `main` 指向同一完整 SHA）时，可直接使用集中同步脚本自动组装 `release-info` 并预览或回填全部就绪插件：
+
+```bash
+python3 scripts/sync_published_releases.py
+python3 scripts/sync_published_releases.py --write --verify
+```
+
+`--plugin <id>` 可只指定单个或多个目标（指定目标缺少正式 Release 或与远端 `main` 不一致时直接报错；全量扫描模式则会跳过尚未发布 Release 的兄弟插件，不阻塞其余已就绪插件同步）。
+
+云端由本仓库的 [sync-external-releases.yml](../.github/workflows/sync-external-releases.yml) 统一执行（支持每日定时巡检与手动 `workflow_dispatch`，无需在各独立插件仓库配置跨仓 PAT）：工作流使用本仓库内置 `GITHUB_TOKEN`（需仓库 Actions 设置开启允许创建 PR）在写入前后复核上游 `main` SHA、运行全套交付检查，并在单个滚动分支 `automation/sync-external-releases` 上创建或更新聚合同步 PR；若该分支包含人工补充提交（如同步调整 README 或测试），脚本拒绝强推覆盖。
+
 同步命令退出码：`0` 表示检查通过或预览可应用，`2` 表示预览存在待补／冲突；元数据校验失败或 `--write` 遇到待补时返回 `1`，在写入前拒绝。命令行参数用法错误由 argparse 返回 `2`；写入阶段的文件系统错误与恢复边界见下面的生成过程。
 
 默认离线检查与显式外部回填的区别、保留字段及失败恢复方式见[生成过程](tech/architecture.md#数据来源与生成过程)。不要手改生成物。

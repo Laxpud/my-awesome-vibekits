@@ -139,11 +139,11 @@ agy plugin install https://github.com/Laxpud/agent-dev-standards
 
 ### [StarBridge](https://github.com/Laxpud/StarBridge)（`starbridge`）
 
-通过本地 MCP 工具检查 STAR-CCM+ 算例、读取对象与设置，并执行受控修改。插件同时提供算例审查技能；运行环境与安装说明见其[分发说明](https://github.com/Laxpud/StarBridge/blob/main/docs/distribution.md)。
+通过本地 MCP 工具检查、修改、运行或导出本机 STAR-CCM+ 算例。插件同时提供 STAR-CCM+ 领域工作流技能；运行环境与安装说明见其[分发说明](https://github.com/Laxpud/StarBridge/blob/main/docs/distribution.md)。
 
 | Skill | 一句话介绍 |
 | --- | --- |
-| [starbridge-case-audit](https://github.com/Laxpud/StarBridge/blob/main/skills/starbridge-case-audit/SKILL.md) | 按审查流程检查 STAR-CCM+ 算例，并记录发现与读取限制。 |
+| [starbridge-starccm](https://github.com/Laxpud/StarBridge/blob/main/skills/starbridge-starccm/SKILL.md) | 通过统一网关、所选安装官方 Javadoc/用户指南与工作记忆检查、修改、求解或导出本机 STAR-CCM+ 仿真算例。 |
 
 ## 参与贡献
 

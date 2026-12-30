@@ -31,7 +31,7 @@ class CatalogTests(unittest.TestCase):
                 "agent-skill-standard",
                 "git-release-standard",
             ),
-            "starbridge": ("starbridge-install-test",),
+            "starbridge": ("starbridge-starccm",),
         }
         self.assertEqual(list(expected_skills), [plugin.id for plugin in catalog.plugins])
         for plugin in catalog.plugins:

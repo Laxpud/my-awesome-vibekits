@@ -118,10 +118,12 @@ Antigravity 当前不支持订阅第三方自定义插件市场，因此本仓�
 | [plugin_catalog.py](../../scripts/plugin_catalog.py) | 解析 catalog，统一插件选择、跨插件冲突、路径和平台字段校验。 |
 | [external_plugin_metadata.py](../../scripts/external_plugin_metadata.py) | 读取临时外部 checkout，准备收录候选；复用安装检查中的克隆与仓库地址解析。 |
 | [sync_plugin_metadata.py](../../scripts/sync_plugin_metadata.py) | 生成三端目录、检测漂移，并组织外部预览和写入。 |
+| [sync_published_releases.py](../../scripts/sync_published_releases.py) | 集中扫描各独立仓库正式 GitHub Release 与 `main` 对齐状态，自动组装发布证据、执行回填校验并创建或更新单个聚合同步 PR。 |
 | [check_codex_install.py](../../scripts/check_codex_install.py) | 核对本地或远端市场及 README 安装契约，按需读取外部包。 |
 | [check_markdown_links.py](../../scripts/check_markdown_links.py) | 检查仓库 Markdown 中的本地文件链接。 |
 | [test_plugin_catalog.py](../../tests/test_plugin_catalog.py)、[fixtures](../../tests/fixtures) | 既有 catalog 测试与冲突、越界路径样本，覆盖外部条目、生成幂等和手动漂移。 |
 | [plugin-validation.yml](../../.github/workflows/plugin-validation.yml) | 在 Windows、Python 3.13 下运行离线元数据、安装契约、链接、diff 与 catalog 测试。 |
+| [sync-external-releases.yml](../../.github/workflows/sync-external-releases.yml) | 每日定时或手动 `workflow_dispatch` 触发集中拉取同步，使用市场仓内置 `GITHUB_TOKEN` 提交待审阅的聚合更新 PR。 |
 
 维护脚本使用 Python 标准库，没有第三方 Python 依赖；Git 用于查找仓库文件和克隆远端，外部检查另需网络。CI 的运行版本不等于已声明的最低环境要求。执行这些检查不需要调用模型或复制凭据；真实客户端操作另需对应客户端及其可用账户。
 

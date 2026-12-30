@@ -16,7 +16,7 @@
   "plugins": [
     {
       "id": "agent-docs-maintainer",
-      "version": "0.2.0",
+      "version": "0.2.2",
       "description": "Minimal project progress and plan/spec/discussion storage, with shared document rules and a zero-dependency audit script for explicit README, usage/reference, changelog, planning, architecture, guidance, and organization workflows.",
       "category": "Productivity",
       "keywords": [
@@ -119,6 +119,17 @@
               "engines": "*",
               "publishTimestamp": 1798303741,
               "publishEvidence": "https://github.com/Laxpud/agent-docs-maintainer/releases/tag/v0.2.0"
+            },
+            {
+              "version": "0.2.2",
+              "source": {
+                "type": "git",
+                "url": "https://github.com/Laxpud/agent-docs-maintainer",
+                "commit": "0747d22770099a471a7c8b4dd9e0419f4722167b"
+              },
+              "engines": "*",
+              "publishTimestamp": 1798428376,
+              "publishEvidence": "https://github.com/Laxpud/agent-docs-maintainer/releases/tag/v0.2.2"
             }
           ],
           "metadata": {
@@ -210,7 +221,15 @@
                 "commit": "27b8cd98b8676d3a6b607361c8b236ca932d68a2"
               }
             }
-          ]
+          ],
+          "metadata": {
+            "description": "Explicit quota-resume guidance and DSH continuation boundaries; installation starts no scheduler.",
+            "homepage": "https://github.com/Laxpud/agent-task-resume",
+            "author": "Laxpud",
+            "repository": {
+              "url": "https://github.com/Laxpud/agent-task-resume"
+            }
+          }
         }
       },
       "source": {
@@ -230,7 +249,7 @@
     },
     {
       "id": "agent-dev-standards",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Development standards and practices for AI coding agents, tailored to personal preferences.",
       "category": "Productivity",
       "keywords": [
@@ -325,6 +344,17 @@
               "engines": "*",
               "publishTimestamp": 1798357056,
               "publishEvidence": "Antigravity conversation 28dac702-b944-49bc-bcd4-60916feacfce: successful git push origin main v0.2.0 to https://github.com/Laxpud/agent-dev-standards.git observed at 2026-12-27T07:37:36Z"
+            },
+            {
+              "version": "0.2.1",
+              "source": {
+                "type": "git",
+                "url": "https://github.com/Laxpud/agent-dev-standards",
+                "commit": "5d1b7ccc3785e20b17bc2efab326a190e16e825e"
+              },
+              "engines": "*",
+              "publishTimestamp": 1798428377,
+              "publishEvidence": "https://github.com/Laxpud/agent-dev-standards/releases/tag/v0.2.1"
             }
           ],
           "metadata": {
@@ -358,8 +388,8 @@
     },
     {
       "id": "starbridge",
-      "version": "0.1.2",
-      "description": "Operate STAR-CCM+ through local MCP; includes a minimal skill-loading check.",
+      "version": "0.2.0",
+      "description": "Operate STAR-CCM+ through local MCP with a 2612 unified gateway workflow skill.",
       "category": "Productivity",
       "keywords": [
         "STAR-CCM+",
@@ -369,8 +399,8 @@
       ],
       "skills": [
         {
-          "id": "starbridge-install-test",
-          "path": "skills/starbridge-install-test"
+          "id": "starbridge-starccm",
+          "path": "skills/starbridge-starccm"
         }
       ],
       "platforms": {
@@ -379,8 +409,8 @@
           "authentication": "ON_INSTALL",
           "marketplaceMetadata": true,
           "displayName": "StarBridge",
-          "shortDescription": "STAR-CCM+ MCP and Skill test",
-          "longDescription": "Operate STAR-CCM+ through local MCP; includes a minimal skill-loading check.",
+          "shortDescription": "STAR-CCM+ MCP and 2612 workflow skill",
+          "longDescription": "Operate STAR-CCM+ through local MCP with a 2612 unified gateway workflow skill.",
           "developerName": "Laxpud",
           "category": "Productivity",
           "capabilities": [
@@ -389,7 +419,7 @@
           ],
           "websiteURL": "https://github.com/Laxpud/StarBridge",
           "defaultPrompt": [
-            "Use $starbridge:starbridge-install-test to check whether the bundled test skill is loaded."
+            "Use $starbridge:starbridge-starccm to inspect or modify a local STAR-CCM+ case."
           ]
         },
         "claude": {
@@ -436,10 +466,21 @@
               "engines": "*",
               "publishTimestamp": 1794294640,
               "publishEvidence": "https://github.com/Laxpud/StarBridge/releases/tag/v0.1.2"
+            },
+            {
+              "version": "0.2.0",
+              "source": {
+                "type": "git",
+                "url": "https://github.com/Laxpud/StarBridge",
+                "commit": "5de75b699483f114b5e60e6cfa92646271408702"
+              },
+              "engines": "*",
+              "publishTimestamp": 1798629098,
+              "publishEvidence": "https://github.com/Laxpud/StarBridge/releases/tag/v0.2.0"
             }
           ],
           "metadata": {
-            "description": "Operate STAR-CCM+ through local MCP; includes a minimal skill-loading check.",
+            "description": "Operate STAR-CCM+ through local MCP with a 2612 unified gateway workflow skill.",
             "repository": {
               "url": "https://github.com/Laxpud/StarBridge"
             }

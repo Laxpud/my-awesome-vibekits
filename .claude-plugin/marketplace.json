@@ -8,7 +8,7 @@
     {
       "name": "agent-docs-maintainer",
       "description": "Minimal project progress and plan/spec/discussion storage, with shared document rules and a zero-dependency audit script for explicit README, usage/reference, changelog, planning, architecture, guidance, and organization workflows.",
-      "version": "0.2.0",
+      "version": "0.2.2",
       "author": {
         "name": "Laxpud"
       },
@@ -49,7 +49,7 @@
     {
       "name": "agent-dev-standards",
       "description": "Development standards and practices for AI coding agents, tailored to personal preferences.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": {
         "name": "Laxpud"
       },
@@ -69,8 +69,8 @@
     },
     {
       "name": "starbridge",
-      "description": "Operate STAR-CCM+ through local MCP; includes a minimal skill-loading check.",
-      "version": "0.1.2",
+      "description": "Operate STAR-CCM+ through local MCP with a 2612 unified gateway workflow skill.",
+      "version": "0.2.0",
       "author": {
         "name": "Laxpud"
       },
